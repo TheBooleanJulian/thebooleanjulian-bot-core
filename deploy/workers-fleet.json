@@ -43,6 +43,12 @@
       "repo": "TheBooleanJulian/supercalifragilisticex",
       "branch": "master",
       "health_url": "https://supercalifragilisticex.thebooleanjulian.dev/healthz"
+    },
+    {
+      "name": "mikew-gcal-v3",
+      "repo": "TheBooleanJulian/mikew-gcal-v3",
+      "branch": "main",
+      "health_url": "https://mikew-gcal-v3.thebooleanjulian.dev/healthz"
     }
   ]
 }
