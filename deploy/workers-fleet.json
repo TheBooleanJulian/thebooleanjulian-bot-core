@@ -37,6 +37,12 @@
       "repo": "TheBooleanJulian/miku-ocr",
       "branch": "main",
       "health_url": "https://miku-ocr.thebooleanjulian.dev/healthz"
+    },
+    {
+      "name": "supercalifragilisticex",
+      "repo": "TheBooleanJulian/supercalifragilisticex",
+      "branch": "master",
+      "health_url": "https://supercalifragilisticex.thebooleanjulian.dev/healthz"
     }
   ]
 }
