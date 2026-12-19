@@ -31,6 +31,12 @@
       "repo": "TheBooleanJulian/card-connect",
       "branch": "master",
       "health_url": "https://card-connect.thebooleanjulian.dev/healthz"
+    },
+    {
+      "name": "miku-ocr",
+      "repo": "TheBooleanJulian/miku-ocr",
+      "branch": "main",
+      "health_url": "https://miku-ocr.thebooleanjulian.dev/healthz"
     }
   ]
 }
