@@ -49,6 +49,12 @@
       "repo": "TheBooleanJulian/mikew-gcal-v3",
       "branch": "main",
       "health_url": "https://mikew-gcal-v3.thebooleanjulian.dev/healthz"
+    },
+    {
+      "name": "monitoring-miku",
+      "repo": "TheBooleanJulian/monitoring-miku",
+      "branch": "main",
+      "health_url": "https://monitoring-miku.thebooleanjulian.dev/healthz"
     }
   ]
 }
