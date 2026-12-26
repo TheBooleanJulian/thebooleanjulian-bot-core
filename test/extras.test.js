@@ -2,8 +2,8 @@
 import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { fmtSuccess, fmtError, fmtStatusMessage, fmtSection, escapeHtml } from '../js/branding.js';
-import { confirmKeyboard, paginatedKeyboard, urlButtonKeyboard } from '../js/ui.js';
+import { fmtSuccess, fmtError, fmtStatusMessage, fmtSection, escapeHtml, withSignoff } from '../js/branding.js';
+import { confirmKeyboard, paginatedKeyboard, urlButtonKeyboard, addToChannelsCta, addToChannelsUrl } from '../js/ui.js';
 import { fmtSince, fmtDatetime, plural, truncate } from '../js/time.js';
 import { rateLimit, _resetRateLimits } from '../js/ratelimit.js';
 import { errorBoundary } from '../js/errors.js';
@@ -20,6 +20,10 @@ test('branding formatters match the Python edition', () => {
   assert.equal(escapeHtml('<a & b>'), '&lt;a &amp; b&gt;');
 });
 
+test('client sign-off links to thebooleanjulian.dev', () => {
+  assert.equal(withSignoff('Hi'), 'Hi\n\n<i><a href="https://thebooleanjulian.dev">Built by TheBooleanJulian</a></i>');
+});
+
 test('keyboards build Bot API reply_markup', () => {
   assert.deepEqual(confirmKeyboard().inline_keyboard[0].map((b) => b.callback_data), ['confirm', 'cancel']);
   assert.deepEqual(urlButtonKeyboard('Open', 'https://x').inline_keyboard, [[{ text: 'Open', url: 'https://x' }]]);
@@ -29,6 +33,14 @@ test('keyboards build Bot API reply_markup', () => {
   assert.deepEqual(p0[5], [{ text: 'Next ▶', callback_data: 'page:1' }]);
   const p1 = paginatedKeyboard(items, { page: 1, pageSize: 5 }).inline_keyboard;
   assert.deepEqual(p1.at(-1), [{ text: '◀ Prev', callback_data: 'page:0' }]);
+});
+
+test('add-to-channels CTA deep-links the bot, with or without a leading @', () => {
+  assert.equal(addToChannelsUrl('@my_bot'), 'https://t.me/my_bot?startchannel');
+  assert.equal(addToChannelsUrl('my_bot'), 'https://t.me/my_bot?startchannel');
+  const cta = addToChannelsCta('@my_bot');
+  assert.equal(cta.text, 'Add @my_bot to your channels to get posts there.');
+  assert.deepEqual(cta.reply_markup.inline_keyboard, [[{ text: '➕ Add to your channels', url: 'https://t.me/my_bot?startchannel' }]]);
 });
 
 test('time helpers use Singapore time', () => {
@@ -79,6 +91,11 @@ test('status page is branded with Unified UI tokens and escapes input', () => {
   assert.match(html, /t\.me\/x_bot/);
 });
 
+test('status page footer links to thebooleanjulian.dev', () => {
+  const html = renderStatusPage({ name: 'Bot' });
+  assert.match(html, /Built by <a href="https:\/\/thebooleanjulian\.dev"/);
+});
+
 test('serveBrand only answers /brand/tokens.css', async () => {
   assert.equal(serveBrand(new Request('https://x/other')), null);
   const r = serveBrand(new Request('https://x/brand/tokens.css'));
@@ -86,7 +103,7 @@ test('serveBrand only answers /brand/tokens.css', async () => {
 });
 
 test('index re-exports every module', () => {
-  for (const name of ['api', 'createRouter', 'isAdmin', 'errorBoundary', 'rateLimit', 'fmtSuccess', 'confirmKeyboard', 'fmtDatetime', 'healthz', 'BRAND_CSS', 'BOT_CORE_VERSION']) {
+  for (const name of ['api', 'createRouter', 'isAdmin', 'errorBoundary', 'rateLimit', 'fmtSuccess', 'withSignoff', 'confirmKeyboard', 'addToChannelsCta', 'fmtDatetime', 'healthz', 'BRAND_CSS', 'BOT_CORE_VERSION']) {
     assert.ok(name in core, name);
   }
 });
