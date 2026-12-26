@@ -4,8 +4,10 @@
 //   if (url.pathname === '/healthz') return healthz(env, { checks });
 //   if (url.pathname === '/')        return statusPage(env, { name, username, description, commands, metrics });
 //   const brand = serveBrand(request); if (brand) return brand;   // /brand/tokens.css for a bot's own pages
+//
+// `metrics` is a free-form { label: value } map. Bots that track subscribers pass "Channels subscribed" here.
 import { BRAND_CSS } from './brand-tokens.js';
-import { BRAND_NAME, BRAND_GITHUB, escapeHtml as esc } from './branding.js';
+import { BRAND_NAME, BRAND_SITE, escapeHtml as esc } from './branding.js';
 import { fmtDatetime, fmtSince } from './time.js';
 import { BOT_CORE_VERSION } from './version.js';
 
@@ -109,7 +111,7 @@ export function renderStatusPage({ name, username = '', description = '', icon =
   ${extra}
   <footer class="footer">
     Deployed ${esc(deployedAt ? fmtDatetime(new Date(deployedAt)) : 'unknown')} · Now <span class="mono">${esc(fmtDatetime(now))}</span><br/>
-    Built by <a href="${BRAND_GITHUB}" target="_blank" rel="noopener">${BRAND_NAME}</a>
+    Built by <a href="${BRAND_SITE}" target="_blank" rel="noopener">${BRAND_NAME}</a>
   </footer>
 </div>
 </body>

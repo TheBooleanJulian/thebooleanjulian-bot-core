@@ -26,6 +26,11 @@ export const fmtWarn = (title, body = '') => block(EMOJI.warn, title, body, true
 export const fmtSection = (title, lines) => `<b>${title}</b>\n${lines.map((l) => `  • ${l}`).join('\n')}`;
 export const fmtFooter = (botName) => `\n<i>— ${botName} · ${BRAND_NAME}</i>`;
 
+// Client-facing sign-off: "Built by TheBooleanJulian", linked to thebooleanjulian.dev.
+// Bots opt in per message; status and error replies can stay plain.
+export const fmtSignoff = () => `<a href="${BRAND_SITE}">Built by ${BRAND_NAME}</a>`;
+export const withSignoff = (text) => `${text}\n\n<i>${fmtSignoff()}</i>`;
+
 // Generic /status reply. status: 'online' | 'degraded' | 'offline'
 export function fmtStatusMessage(botName, status, fields, footer = true) {
   const icon = { online: '🟢', degraded: '🟡', offline: '🔴' }[status] || '⚪';
